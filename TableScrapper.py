@@ -10,5 +10,12 @@ def main() -> None:
     return
 
 
+def create_brave_driver() -> WebDriver:
+    brave_options: Options = Options()
+    brave_options.add_argument("--headless=new")
+    brave_options.binary_location = str(Path.home() / r"AppData\Local\BraveSoftware\Brave-Browser\Application\brave.exe")
+    return webdriver.Chrome(options=brave_options)
+
+
 if __name__ == "__main__":
     main()
